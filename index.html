@@ -235,7 +235,7 @@ function label(text,color='#fff',w=2.2){const cv=document.createElement('canvas'
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));s.scale.set(w,w/4,1);s.renderOrder=10;return s}
 
 /* floor, backdrop */
-for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){const f=new THREE.Mesh(new THREE.PlaneGeometry(TS,TS),mat((r+c)%2?0xf3e9d2:0x8cc4b8));
+for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){const f=new THREE.Mesh(new THREE.PlaneGeometry(TS,TS),mat((r+c)%2?0xf7f5f0:0x6ab7e8,{roughness:.85}));
   f.rotation.x=-Math.PI/2;f.position.set(cx(c),0,cz(r));f.receiveShadow=true;scene.add(f)}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x5a5f6b));ground.rotation.x=-Math.PI/2;ground.position.y=-.02;ground.receiveShadow=true;scene.add(ground);
 scene.add(mesh(new THREE.BoxGeometry(GW*TS+2,1.4,.5),mat(0xc98a62),0,.7,-GH*TS/2-.3));
@@ -294,7 +294,7 @@ function buildCity(){
   [0xef5350,0x42a5f5,0xffca28,0xab47bc,0x26a69a].forEach((col,i)=>{const g=new THREE.Group();const A=ANIMALS[i%5];g.add(mesh(new THREE.CylinderGeometry(.2,.25,.8,10),mat(col),0,.6,0));const hg=new THREE.Group();hg.position.y=1.2;hg.scale.setScalar(.62);animalHead(hg,mat(A.fur),A,0);g.add(hg);
     const v=(i%2?-1:1)*(1+i*.15);g.position.set(-20+i*9,0,-14.1+(i%2)*.3);g.rotation.y=v>0?Math.PI/2:-Math.PI/2;scene.add(g);peds.push({g,v})});
   /* interior decor */
-  plane(9.4,3.4,0xf2c14e,0,.003,3.2);plane(8.6,2.6,0xc0563f,0,.004,3.2);
+  plane(9.4,3.4,0xf2c14e,0,.015,3.2);plane(8.6,2.6,0xc0563f,0,.02,3.2);
   function deco(c,r,k,dx,dz){const g=new THREE.Group();g.position.set(cx(c)+dx,1.08,cz(r)+dz);
     if(k==='plant'){g.add(mesh(new THREE.CylinderGeometry(.2,.15,.28,12),mat(0xc9683a),0,.14,0));const f=mesh(new THREE.IcosahedronGeometry(.27,1),mat(0x3fa34d),0,.5,0);f.scale.y=1.1;g.add(f);g.add(mesh(new THREE.IcosahedronGeometry(.17,0),mat(0x66bb6a),.12,.72,.05))}
     else if(k==='vase'){g.add(mesh(new THREE.CylinderGeometry(.1,.14,.32,12),mat(0x5ab0e0),0,.16,0));[[0xff5d8f,0],[0xffd54f,.1],[0xffffff,-.1]].forEach(([col,o],i)=>g.add(mesh(new THREE.SphereGeometry(.09,8,8),mat(col),o,.46+i*.04,i*.03)))}
@@ -306,10 +306,10 @@ function buildCity(){
   [-12.4,12.4].forEach(x=>scene.add(mesh(new THREE.CylinderGeometry(.06,.06,2,8),mat(0x5d4037),x,2.4,-7.2)));
   const pal=[0xe53935,0xfdd835,0x43a047,0x1e88e5,0xab47bc,0xfb8c00];
   for(let i=0;i<25;i++){const x=-12+i,y=3.2-.5*(1-(x/12)*(x/12)),f=mesh(new THREE.ConeGeometry(.24,.45,3),mat(pal[i%6]),x,y-.22,-7.2);f.rotation.x=Math.PI;scene.add(f);flags.push(f)}
-  warm=new THREE.PointLight(0xffb36b,.9,16);warm.position.set(0,4,-2);scene.add(warm);
+  warm=new THREE.PointLight(0xffb36b,.55,16);warm.position.set(0,4,-2);scene.add(warm);
   return (dt,t)=>{cars.forEach(c=>{c.g.position.x+=c.v*dt;if(c.v>0&&c.g.position.x>34)c.g.position.x=-34;if(c.v<0&&c.g.position.x<-34)c.g.position.x=34});
     peds.forEach((p,i)=>{p.g.position.x+=p.v*dt;if(Math.abs(p.g.position.x)>30){p.v*=-1;p.g.rotation.y=p.v>0?Math.PI/2:-Math.PI/2}p.g.position.y=Math.abs(Math.sin(t*6+i))*.06});
-    flags.forEach((f,i)=>{f.rotation.z=Math.sin(t*2+i*.6)*.15});warm.intensity=.9+.15*Math.sin(t*9)+.1*Math.sin(t*23)}}
+    flags.forEach((f,i)=>{f.rotation.z=Math.sin(t*2+i*.6)*.15});warm.intensity=.55}}
 const cityUpdate=buildCity();
 const diners=[],DC=[0xef5350,0xab47bc,0x26a69a,0xffa726,0x5c6bc0,0x8d6e63],SK=[0xf2c9a0,0xd9a577,0x9c6b43],HR=[0x3e2723,0x1b1b1b,0x8d6e63,0xb71c1c];
 (function(){const R=Math.random;
